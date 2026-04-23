@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buku Kas Database</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: sans-serif;
+            background: #f5f5f5;
+            color: #1a1a1a;
+            padding: 2rem 1rem;
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        h2 {
+            font-size: 16px;
+            font-weight: 400;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #ddd;
+            margin: 1rem 0;
+        }
+
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .saldo-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .saldo-label {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 4px;
+        }
+
+        .saldo-nominal {
+            font-size: 26px;
+            font-weight: 600;
+        }
+
+        .form-section {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        select,
+        input[type="number"] {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fafafa;
+        }
+
+        select:focus,
+        input:focus {
+            outline: none;
+            border-color: #4f8ef7;
+        }
+
+        .btn-simpan {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            background: #4f8ef7;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn-simpan:hover {
+            background: #3a7ae0;
+        }
+
+        .riwayat-section {
+            margin-top: 1rem;
+        }
+
+        #daftar-riwayat {
+            list-style: none;
+            padding: 0;
+        }
+
+        .riwayat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+        }
+
+        .ri-nama {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .ri-jenis {
+            font-size: 12px;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        .ri-nominal {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .plus {
+            color: #2e7d32;
+        }
+
+        .minus {
+            color: #c62828;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Buku Kas Kelasku</h1>
+
+        <div class="saldo-card">
+            <p class="saldo-label">Total Saldo</p>
+            <p class="saldo-nominal">Rp <span id="angka-saldo">0</span></p>
+        </div>
+
+        <hr />
+
+        <div class="form-section">
+            <h3>Catat Transaksi</h3>
+            <div class="form-group">
+                <label>Nama Siswa</label>
+                <select id="pilih-siswa">
+                    <option value="">-- Pilih Nama Siswa --</option>
+                    <!-- Diisi otomatis dari database -->
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Nominal (Rp)</label>
+                <input type="number" id="input-nominal" placeholder="Contoh: 5000" min="0" />
+            </div>
+            <div class="form-group">
+                <label>Jenis Transaksi</label>
+                <select id="input-jenis">
+                    <option value="pemasukan">Bayar Kas (+)</option>
+                    <option value="pengeluaran">Pengeluaran Kelas (-)</option>
+                </select>
+            </div>
+            <button class="btn-simpan" onclick="kirimTransaksi()">
+                Simpan Data
+            </button>
+        </div>
+
+        <div class="riwayat-section">
+            <h3>Riwayat Pembayaran</h3>
+            <ul id="daftar-riwayat"></ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
